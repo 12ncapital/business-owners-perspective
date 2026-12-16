@@ -858,13 +858,20 @@ TOTAL_DIV_EXCLUDE = re.compile(
     r"|ToNon|Subsidiar|Guarantee|Yield)", re.I)
 CF_DIV_PATTERNS = [
     re.compile(r"^(CashDividendsPaid|PaymentsOfDividendsPaid|PaymentsOfDividends"
-               r"|PaymentOfDividends|DividendsPaid)(FinCF)?(IFRS|USGAAP)?$"),
-    re.compile(r"^[A-Za-z]*(DividendsPaid|PaymentsOfDividends|PaymentOfDividends)"
+               r"|PaymentOfDividends|DividendsPaid"
+               # US-GAAP naming variations (e.g. PaymentsForDividendsFinCFUSGAAP)
+               r"|PaymentsForDividends|PaymentForDividends|PaymentsOfCashDividends"
+               r"|PaymentsOfDividendsToShareholders|PaymentsForDividendsToShareholders)"
+               r"(FinCF|FinancingCF)?(IFRS|USGAAP)?$"),
+    re.compile(r"^[A-Za-z]*(DividendsPaid|PaymentsOfDividends|PaymentOfDividends"
+               r"|PaymentsForDividends|PaymentForDividends|PaymentsOfCashDividends)"
                r"[A-Za-z]*(FinCF|FinancingCF)[A-Za-z]*$"),
 ]
 SS_DIV_PATTERNS = [
     re.compile(r"^DividendsOfSurplus(IFRS|USGAAP)?$"),
     re.compile(r"^DividendsPaidEquity[A-Za-z]*$"),
+    # US-GAAP statement of equity (e.g. CashDividendsDeclaredUSGAAP / DividendsDeclaredUSGAAP)
+    re.compile(r"^(Cash)?Dividends(Declared|FromSurplus)(Equity)?(IFRS|USGAAP)?$"),
 ]
 POLICY_DIV_PATTERN = re.compile(
     r"^(?=.*Dividend)(?=.*(TotalAmount|AmountOfDividends|TotalDividends|TotalOfDividends)).*$")
@@ -872,6 +879,7 @@ POLICY_DIV_PATTERN = re.compile(
 EQUITY_COMPONENT_PRIORITY = (
     "ShareholdersEquityMember", "RetainedEarningsMember", "NetAssetsMember",
     "EquityAttributableToOwnersOfParentIFRSMember", "RetainedEarningsIFRSMember",
+    "EquityAttributableToOwnersOfParentUSGAAPMember", "RetainedEarningsUSGAAPMember",
 )
 MAX_DIV_CANDIDATES = 3000
 TOTAL_DIV_MAX_PAYOUT = 5.0   # a total / net income above this is treated as an extraction error (500%)
@@ -884,8 +892,15 @@ _STD = r"(IFRS|USGAAP)?"
 PATTERNS = {
     "net_income": [
         rf"^ProfitLossAttributableToOwnersOfParent{_STD}{SUMMARY_SUFFIX}$",
+        # US-GAAP: net income attributable to owners of the parent (priority over NetIncomeLoss, which may include NCI)
+        rf"^NetIncomeLossAttributableToOwnersOfParent{_STD}{SUMMARY_SUFFIX}$",
+        rf"^NetIncomeAttributableToOwnersOfParent{_STD}{SUMMARY_SUFFIX}$",
         rf"^NetIncomeLoss{_STD}{SUMMARY_SUFFIX}$",
+        rf"^NetIncome{_STD}{SUMMARY_SUFFIX}$",
         rf"^ProfitLoss{_STD}{SUMMARY_SUFFIX}$",
+        # Last resort (company-specific US-GAAP names such as NetIncomeLossAttributableTo<Company>); NCI is excluded
+        rf"^(?!.*(NonControlling|Noncontrolling|Minority))NetIncome(Loss)?AttributableTo[A-Za-z]*"
+        rf"{SUMMARY_SUFFIX}$",
     ],
     "equity_direct": [  # equity attributable to owners of the parent in the summary table (direct IFRS tag; top priority)
         rf"^EquityAttributableToOwnersOfParent{_STD}{SUMMARY_SUFFIX}$",
@@ -973,10 +988,14 @@ BS_EQUITY_LOCAL = re.compile(
 # (SummaryOfBusinessResults) has no net income.
 # Never used in years where consolidated data exist (only the fallback years of _pick_scoped refer to it).
 NET_INCOME_PL_LOCAL = re.compile(
-    r"^(ProfitLossAttributableToOwnersOfParent|NetIncomeLoss|ProfitLoss)(IFRS|USGAAP)?$")
+    r"^(ProfitLossAttributableToOwnersOfParent|NetIncomeLossAttributableToOwnersOfParent"
+    r"|NetIncomeAttributableToOwnersOfParent|NetIncomeLoss|NetIncome|ProfitLoss)(IFRS|USGAAP)?$")
 NET_INCOME_PL_PATTERNS = [  # priority order (consolidated profit attributable to owners of the parent > net income)
     r"^ProfitLossAttributableToOwnersOfParent(IFRS|USGAAP)?$",
+    r"^NetIncomeLossAttributableToOwnersOfParent(IFRS|USGAAP)?$",
+    r"^NetIncomeAttributableToOwnersOfParent(IFRS|USGAAP)?$",
     r"^NetIncomeLoss(IFRS|USGAAP)?$",
+    r"^NetIncome(IFRS|USGAAP)?$",
     r"^ProfitLoss(IFRS|USGAAP)?$",
 ]
 # Items used to decide whether consolidated data exist in a given year (net income, equity items, total assets).
