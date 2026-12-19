@@ -6,8 +6,8 @@ __pycache__/
 venv/
 
 # 出力成果物フォルダ（生成されたHTMLやGIFはGit管理外にする）
-output/
-!output/.gitkeep
+/output/*
+!/output/.gitkeep
 
 # OS一時ファイル
 .DS_Store
