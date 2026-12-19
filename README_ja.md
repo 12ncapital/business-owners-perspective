@@ -7,11 +7,13 @@
 
 > **📘 英語版（続編・拡張版）が Leanpub にて100%完結しました — Complete Edition (v1.0.0 / 全章収録)**  
 > [***The Business Owner's Perspective: Beyond the Random Walk***](https://leanpub.com/beyond-the-random-walk) は、日本語版『ビジネスオーナーの視座』をベースに状態空間モデルや制御理論の数理的アプローチを深掘りした英語版の拡張・続編（第4章・エピローグ収録の完結版）です（販売ページから**無料サンプル PDF / EPUB** をダウンロードできます）。  
-> 今後のインタラクティブ100年MMARシミュレーション・ビジュアライザやツール更新の通知を受け取りたい方は、ぜひ本リポジトリの **Star / Watch** をお願いします！
+> 今後のツール・データ更新や新規コンテンツの通知を受け取りたい方は、ぜひ本リポジトリの Star / Watch をお願いします！
 
 本書『ビジネスオーナーの視座』（*THE BUSINESS OWNER'S PERSPECTIVE*）および続編（英語版）『*The Business Owner's Perspective: Beyond the Random Walk*』の公式付録Pythonスクリプトおよび検証用データのリポジトリです。
 
 金融庁の EDINET API を活用し、企業の長期財務データ（ROE、DOE等）を取得・可視化して、企業の「経済的な堀（モート）」の形成・拡大軌跡を状態空間上にアニメーション描画します。
+
+> **Web版ビジュアライザ（公開中）:** [100-Year Telemetry & Phase-Plane Dashcam](https://12ncapital.com/business-owners-perspective/) — インストール不要・ブラウザ上でそのまま動かせます（同梱の合成CSVを自動読み込み／手元のCSVもロード可能）。
 
 ---
 
@@ -24,13 +26,17 @@ business-owners-perspective/
 ├── LICENSE                    # MITライセンス
 ├── README.md                  # 英語版ドキュメント
 ├── README_ja.md               # 日本語版ドキュメント
-├── data/                      # 【基準データ】精鋭16銘柄の過年度CSVキャッシュ
+├── data/                      # 【基準データ】 精鋭16銘柄の過年度CSVキャッシュ
 │   ├── moat_data_6857.csv     # アドバンテスト
 │   ├── moat_data_8035.csv     # 東京エレクトロン
 │   ├── moat_data_7011.csv     # 三菱重工業
-│   └── ...（計16銘柄）
-└── output/                    # 【生成物】描画されたHTMLやGIFの保存先
-
+│   └── ... (計16銘柄)
+├── docs/                      # 【公開用】 GitHub Pages（テレメトリ・ビューア）
+│   ├── index.html             # 100-Year Telemetry & Phase-Plane Dashcam 本体
+│   ├── .nojekyll              # Jekyll処理の無効化（GitHub Pages用）
+│   └── data/
+│       └── telemetry.csv      # 自動読み込み用の合成CSVデータ
+└── output/                    # 【生成物】 描画されたHTMLやGIFの保存先（中身はGit管理外）
 ```
 
 * **`data/`**：本書で取り上げた「精鋭16銘柄」の過去最大10年超〜14年程度分のキャッシュデータが同梱されています。EDINET APIキーをお持ちでない場合も、このデータを使用して即座に描画を実行できます。

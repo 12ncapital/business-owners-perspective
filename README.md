@@ -8,13 +8,15 @@
 > **English Edition Now Available — Complete Edition (v1.0.0 / 100% Complete)**  
 > ***The Business Owner's Perspective: Beyond the Random Walk*** is now complete (including Chapter 4 and Epilogue) on [Leanpub](https://leanpub.com/beyond-the-random-walk)!  
 > The original Japanese edition (*『ビジネスオーナーの視座』*) is also available on [Amazon.co.jp](https://www.amazon.co.jp/dp/B0HQ5FC5RV).  
-> **Star / Watch this repository** to get notified when the interactive 100-year MMAR simulation visualizer and new updates are released!
+> **Star / Watch this repository** to get notified about future tool updates, data refreshes, and new content!
 
 [**[日本語版ドキュメントはこちら (README_ja.md)](README_ja.md)**]
 
 Official Python companion script and financial dataset for ***THE BUSINESS OWNER'S PERSPECTIVE*** and ***The Business Owner's Perspective: Beyond the Random Walk***.
 
 This tool extracts and visualizes long-term financial metrics (ROE, DOE, capital allocation) from Japan's Financial Services Agency (FSA) EDINET API (the Japanese counterpart to SEC EDGAR), plotting the trajectory and economic moat expansion of elite Japanese companies in state space.
+
+> **Live Web Visualizer:** [100-Year Telemetry & Phase-Plane Dashcam](https://12ncapital.com/business-owners-perspective/) — Runs directly in your browser with no installation required (auto-loads the bundled synthetic CSV, and also supports loading local CSV files).
 
 ---
 
@@ -32,8 +34,12 @@ business-owners-perspective/
 │   ├── moat_data_8035.csv     # Tokyo Electron
 │   ├── moat_data_7011.csv     # Mitsubishi Heavy Industries
 │   └── ... (16 tickers in total)
-└── output/                    # Generated outputs (HTML / GIF)
-
+├── docs/                      # GitHub Pages site (telemetry viewer)
+│   ├── index.html             # 100-Year Telemetry & Phase-Plane Dashcam
+│   ├── .nojekyll              # Disable Jekyll processing on GitHub Pages
+│   └── data/
+│       └── telemetry.csv      # Default synthetic CSV data
+└── output/                    # Generated outputs (HTML / GIF, contents gitignored)
 ```
 
 ---
