@@ -2,10 +2,10 @@
 
 <p align="left">
   <a href="https://www.amazon.co.jp/dp/B0HQ5FC5RV"><img src="https://img.shields.io/badge/Amazon%20Japan-Available%20Now-FF9900?style=for-the-badge&logo=amazon&logoColor=white" alt="Amazon Japan"></a>
-  <a href="https://leanpub.com/beyond-the-random-walk"><img src="https://img.shields.io/badge/Leanpub-Complete%20Edition%20(v1.0.0)-2B7BB9?style=for-the-badge&logo=leanpub&logoColor=white" alt="Leanpub Complete Edition"></a>
+  <a href="https://leanpub.com/beyond-the-random-walk"><img src="https://img.shields.io/badge/Leanpub-Complete%20Edition%20(v1.0.1)-2B7BB9?style=for-the-badge&logo=leanpub&logoColor=white" alt="Leanpub Complete Edition"></a>
 </p>
 
-> **English Edition Now Available — Complete Edition (v1.0.0 / 100% Complete)**  
+> **English Edition Now Available — Complete Edition (v1.0.1 / 100% Complete)**  
 > ***The Business Owner's Perspective: Beyond the Random Walk*** is now complete (including Chapter 4 and Epilogue) on [Leanpub](https://leanpub.com/beyond-the-random-walk)!  
 > The original Japanese edition (*『ビジネスオーナーの視座』*) is also available on [Amazon.co.jp](https://www.amazon.co.jp/dp/B0HQ5FC5RV).  
 > **Star / Watch this repository** to get notified about future tool updates, data refreshes, and new content!
